@@ -1,0 +1,145 @@
+LISTA 2:
+
+1	O que é uma relação no modelo relacional?
+    RESP: Uma relação é um conjunto de tuplas que representa uma tabela no banco de dados.
+
+2	O que é uma tupla?
+    RESP: Uma tupla é um elemento de uma relação, ou seja, uma linha da tabela
+
+3	O que é um atributo?
+    RESP: Um atributo é uma propriedade que descreve uma entidade
+
+4	Qual a diferença entre esquema e instância?
+    RESP: Esquema: define a estrutura da tabela (nome, atributos, tipos)
+        Instância: são os dados atuais armazenados na tabela
+
+5	O que significa dizer que a Álgebra Relacional possui propriedade de fechamento?
+    RESP:Toda operação da Álgebra Relacional recebe relações como entrada e retorna uma nova relação
+
+6	O que é seleção (σ)?
+    RESP: A seleção (σ) é uma operação da Álgebra Relacional que filtra tuplas de uma relação com base em uma condição  
+
+7	O que é projeção (π)?
+    RESP: A projeção (π) é uma operação que seleciona atributos (colunas) de uma relação
+
+8	Por que a junção é importante no modelo relacional?
+    RESP: A junção é importante porque permite combinar dados de diferentes relações com base em uma condição
+    
+9	O que significa dizer que duas relações são compatíveis para união?
+    RESP: Quando possuem o mesmo número de atributos, possuem atributos correspondentes com domínios compatíveis
+
+10	Qual a relação entre Álgebra Relacional e SQL?
+    RESP: A Álgebra Relacional é a base teórica do SQL
+
+
+
+LISTA 3:
+
+1	Por que atomicidade é essencial em transferências bancárias, por exemplo?
+    RESP: A atomicidade garante que a transação seja indivisível, ou seja, ou todas as operações são realizadas ou nenhuma é
+
+2	Como a consistência se relaciona com integridade referencial?
+    RESP: A consistência garante que o banco passe de um estado válido para outro estado válido
+
+3	Por que o isolamento é importante em sistemas multiusuário?
+    RESP: O isolamento garante que transações concorrentes não interfiram incorretamente entre si
+
+4	O que pode acontecer se não houver durabilidade?
+    RESP: Sem durabilidade, os dados confirmados podem ser perdidos após falhas
+
+5	Dê um exemplo prático de transação em algum contexto.
+    RESP: Um exemplo prático é a matrícula em disciplina    
+
+
+LISTA 4:
+
+1	um exemplo de problema de concorrência;
+    RESP: Um exemplo é a perda de atualização:
+    Dois usuários tentam atualizar o mesmo saldo ao mesmo tempo:
+        Usuário A lê saldo = 100
+        Usuário B lê saldo = 100
+        A subtrai 50 → salva 50
+        B subtrai 30 → salva 70
+
+2	uma regra de segurança;
+    RESP: Uma regra de segurança é o controle de acesso por privilégios:
+        usuário aluno → só pode fazer SELECT
+        usuário professor → pode fazer SELECT e UPDATE
+
+3	uma regra de integridade;
+    RESP: Um exemplo é a integridade referencial:
+        uma matrícula só pode existir se o aluno existir
+        Implementado com chave estrangeira (FOREIGN KEY)
+
+4	um cenário de falha que exija recuperação.
+    RESP: Queda de energia durante uma transação situação:
+        sistema está registrando uma matrícula
+        dados parcialmente salvos
+        ocorre falha
+        é necessario:   
+        rollback → desfaz a transação incompleta
+
+
+LISTA 5:
+
+1	O que caracteriza um banco de dados distribuído?
+    RESP: dados em diferentes locais
+        comunicação via rede
+        visão lógica integrada
+
+2	Diferencie banco centralizado e banco distribuído.
+    RESP: Centralizado:
+        um único servidor
+        mais simples
+        menor disponibilidade
+        ponto único de falha
+        Distribuído:
+        múltiplos nós
+        mais complexo
+        maior disponibilidade
+        maior tolerância a falhas
+
+3	O que é transparência em sistemas distribuídos? Por que ela é importante?
+    RESP: A transparência é a capacidade do sistema de esconder a complexidade da distribuição dos dados
+
+4	Explique fragmentação horizontal e vertical.
+    RESP: Fragmentação horizontal
+        Divide a tabela por linhas (tuplas), cada nó guarda um subconjunto de registros
+        Fragmentação vertical
+        Divide a tabela por colunas (atributos), a chave primária deve aparecer em todos os fragmentos
+
+5	Qual o objetivo da replicação de dados?
+    RESP: aumentar disponibilidade
+        melhorar desempenho de leitura
+        tolerância a falhas 
+
+6	Diferencie replicação síncrona e assíncrona.
+    RESP: Síncrona:
+        atualiza todos antes do commit
+        mais consistente
+        mais lenta
+        Assíncrona:
+        atualiza depois
+        pode ter inconsistência temporária
+        mais rápida
+
+7	Por que transações distribuídas são mais complexas?
+    RESP: Porque envolvem múltiplos nós e exigem coordenação
+
+8	Explique o funcionamento do Two-Phase Commit (2PC).
+    RESP: O 2PC é um protocolo para coordenar transações distribuídas
+         Fase 1 — votação
+        coordenador pergunta: pode confirmar?
+        participantes respondem: YES ou NO
+         Fase 2 — decisão
+        se todos YES → COMMIT
+        se algum NO → ROLLBACK
+
+9	O que é consistência eventual?
+    RESP: Na consistência eventual, os dados podem ficar temporariamente diferentes entre nós, mas eventualmente se tornam iguais
+
+10	Explique o Teorema CAP e suas implicações.
+    RESP: O Teorema CAP diz que não é possível garantir simultaneamente:
+        Consistência (C)
+        Disponibilidade (A)
+        Tolerância a partições (P)
